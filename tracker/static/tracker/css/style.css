@@ -1,0 +1,228 @@
+:root {
+    --pink-primary: #FF9AA2;
+    --pink-secondary: #FFB7B2;
+    --pink-light: #FFDAC1;
+    
+    --blue-primary: #A0D2EB;
+    --blue-secondary: #D0BDF4;
+    --blue-light: #E5EAF5;
+    
+    --green-primary: #B5EAD7;
+    --green-secondary: #C7F9CC;
+    --green-light: #E8F5E9;
+    
+    --purple-primary: #C7CEEA;
+    --purple-secondary: #B2B7FF;
+    --purple-light: #E6E6FA;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Theme Colors */
+.theme-pink .navbar {
+    background-color: var(--pink-primary) !important;
+}
+
+.theme-pink .btn-primary {
+    background-color: var(--pink-primary);
+    border-color: var(--pink-primary);
+}
+
+.theme-pink .btn-primary:hover {
+    background-color: var(--pink-secondary);
+    border-color: var(--pink-secondary);
+}
+
+.theme-blue .navbar {
+    background-color: var(--blue-primary) !important;
+}
+
+.theme-blue .btn-primary {
+    background-color: var(--blue-primary);
+    border-color: var(--blue-primary);
+}
+
+.theme-blue .btn-primary:hover {
+    background-color: var(--blue-secondary);
+    border-color: var(--blue-secondary);
+}
+
+.theme-green .navbar {
+    background-color: var(--green-primary) !important;
+}
+
+.theme-green .btn-primary {
+    background-color: var(--green-primary);
+    border-color: var(--green-primary);
+}
+
+.theme-green .btn-primary:hover {
+    background-color: var(--green-secondary);
+    border-color: var(--green-secondary);
+}
+
+.theme-purple .navbar {
+    background-color: var(--purple-primary) !important;
+}
+
+.theme-purple .btn-primary {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+}
+
+.theme-purple .btn-primary:hover {
+    background-color: var(--purple-secondary);
+    border-color: var(--purple-secondary);
+}
+
+/* Logo */
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo-text {
+    font-weight: bold;
+    font-size: 1.5rem;
+    background: linear-gradient(45deg, #FF9AA2, #B5EAD7, #C7CEEA);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Cards */
+.card {
+    border-radius: 15px;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    font-weight: 600;
+}
+
+/* Jumbotron */
+.jumbotron {
+    background: linear-gradient(135deg, rgba(255, 154, 162, 0.3), rgba(181, 234, 215, 0.3));
+    border-radius: 15px;
+}
+
+/* Mood Selector */
+.mood-label {
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mood-label:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Animations */
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+    60% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.wave {
+    display: inline-block;
+    animation: wave 2s infinite;
+    transform-origin: 70% 70%;
+}
+
+/* Calendar */
+.calendar-day {
+    position: relative;
+}
+
+.calendar-day:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Chatbot */
+.chat-messages {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    height: 300px;
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 80%;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message {
+    background-color: #e9ecef;
+    color: #333;
+    border-bottom-left-radius: 5px;
+}
+
+/* Profile */
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Achievements */
+.achievement-card {
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+.achievement-icon {
+    font-size: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .jumbotron {
+        padding: 1rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}

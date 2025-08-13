@@ -1,0 +1,122 @@
+# 🌸 Moody - Your Personal Mood Tracker
+
+**Moody** is a cute and engaging mood tracking application built with Django.  
+It helps users monitor their emotional well-being by logging moods, journaling, and chatting with a supportive mental health bot.  
+The design is responsive, colorful, and uplifting to make mental health tracking a pleasant experience.
+
+---
+
+## ✨ Features
+
+### 🌟 Core Features
+- **Mood Tracking** — Log your daily mood with emoji representations and personal notes  
+- **Journal Section** — Dedicated space for writing thoughts and feelings  
+- **Customized Greetings** — Personalized greetings based on time of day  
+- **Mental Health Chatbot** — Simple chatbot for support and conversation  
+- **Calendar History** — Visual calendar showing mood entries over time  
+
+### 🌈 Additional Features
+- **Achievement System** — Earn badges for consistent usage and milestones  
+- **User Profiles** — Customizable profiles with theme colors and preferences  
+- **Mood Statistics** — Visual charts showing mood patterns over time  
+- **Streak Tracking** — Tracks consecutive days of mood logging  
+- **Mood Insights** — Statistics and patterns about your moods  
+- **Responsive Design** — Works beautifully on desktop and mobile  
+- **Animated UI** — Subtle animations for a lively interface  
+- **Theme Customization** — Choose from multiple color themes (pink, blue, green, purple)  
+- **Mood Tips** — Helpful suggestions based on your current mood  
+- **Journal Prompts** — Ideas for when you’re unsure what to write  
+
+---
+
+
+## ⚙️ Installation
+
+### **Prerequisites**
+- Python **3.8+**
+- `pip` package manager
+
+---
+
+### **1. Clone the Repository**
+```bash
+git clone https://github.com/yourusername/moody.git
+cd moody
+
+2. Create a Virtual Environment 
+   python -m venv venv
+
+3. Activate the Virtual Environment
+   venv\Scripts\activate
+
+4. Install Dependencies
+   pip install -r requirements.txt
+
+5. Apply Database Migrations
+   python manage.py migrate
+
+6. Create a Superuser
+   python manage.py createsuperuser
+
+7. Run the Development Server
+   python manage.py runserver
+
+Open your browser at http://127.0.0.1:8000/
+
+🚀 Usage
+1.Register an account at
+  http://127.0.0.1:8000/accounts/register/
+
+2.Log in with your credentials.
+
+3.Track your mood:
+    Choose an emoji that reflects your mood
+    Add notes about your day
+
+4.Write in your journal:
+    Use prompts if unsure what to write
+    
+5.View mood history:
+    Check the calendar for patterns
+    Explore mood insights and statistics
+
+6.Chat with the bot for support.
+
+7.Customize your profile with themes and preferences.
+
+📂 Project Structure
+
+moody/
+├── moody/                 # Project configuration
+│   ├── __init__.py
+│   ├── settings.py        # Django settings
+│   ├── urls.py            # Main URL configuration
+│   ├── wsgi.py
+│   └── asgi.py
+├── tracker/               # Main application
+│   ├── __init__.py
+│   ├── admin.py           # Django admin configuration
+│   ├── apps.py            # App configuration
+│   ├── models.py          # Database models
+│   ├── views.py           # View functions
+│   ├── urls.py            # App URL configuration
+│   ├── forms.py           # Form classes
+│   ├── templates/         # HTML templates
+│   │   ├── registration/  # Authentication templates
+│   │   └── tracker/       # App templates
+│   ├── static/            # Static files (CSS, JS)
+│   │   └── tracker/
+│   └── templatetags/      # Custom template filters
+├── db.sqlite3             # SQLite database
+├── manage.py              # Django management script
+└── requirements.txt       # Python dependencies
+
+
+💌 Contributing
+Pull requests are welcome!
+If you find a bug or have suggestions, feel free to open an issue.
+
+🌟 Acknowledgements
+Django — The web framework used
+[Bootstrap / Tailwind CSS] — For styling
+Anyone supporting mental health awareness ❤️

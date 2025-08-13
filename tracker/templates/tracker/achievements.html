@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Achievements - Moody{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm animate__animated animate__fadeIn">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="bi bi-trophy me-2"></i> Your Achievements</h5>
+            </div>
+            <div class="card-body">
+                {% if achievements %}
+                <div class="row">
+                    {% for achievement in achievements %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card achievement-card h-100 animate__animated animate__fadeInUp">
+                            <div class="card-body text-center">
+                                <div class="achievement-icon mb-3">{{ achievement.icon }}</div>
+                                <h5 class="card-title">{{ achievement.title }}</h5>
+                                <p class="card-text">{{ achievement.description }}</p>
+                                <small class="text-muted">Earned on {{ achievement.date_earned|date:"M d, Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-trophy" style="font-size: 4rem; color: #ffc107;"></i>
+                    <h4 class="mt-3">No Achievements Yet</h4>
+                    <p class="text-muted">Keep using Moody to earn achievements!</p>
+                    <a href="{% url 'dashboard' %}" class="btn btn-warning mt-3">Go to Dashboard</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card shadow-sm mt-4 animate__animated animate__fadeInUp">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-list-stars me-2"></i> Possible Achievements</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card locked-achievement h-100">
+                            <div class="card-body text-center">
+                                <div class="achievement-icon mb-3">🔒</div>
+                                <h5 class="card-title">Mood Master</h5>
+                                <p class="card-text">Log your mood for 30 days in a row!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card locked-achievement h-100">
+                            <div class="card-body text-center">
+                                <div class="achievement-icon mb-3">🔒</div>
+                                <h5 class="card-title">Journal Keeper</h5>
+                                <p class="card-text">Write 20 journal entries!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card locked-achievement h-100">
+                            <div class="card-body text-center">
+                                <div class="achievement-icon mb-3">🔒</div>
+                                <h5 class="card-title">Chatty Friend</h5>
+                                <p class="card-text">Have 10 conversations with the chatbot!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .achievement-card {
+        border: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .achievement-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .achievement-icon {
+        font-size: 3rem;
+    }
+    
+    .locked-achievement {
+        background-color: rgba(0, 0, 0, 0.03);
+        border: none;
+        opacity: 0.7;
+    }
+</style>
+{% endblock %}

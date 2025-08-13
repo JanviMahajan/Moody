@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Calendar - Moody{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm animate__animated animate__fadeIn">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-calendar3 me-2"></i> Mood Calendar - {{ month_name }} {{ year }}</h5>
+                <div>
+                    <a href="?year={{ prev_year }}&month={{ prev_month }}" class="btn btn-sm btn-light">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                    <a href="?year={{ next_year }}&month={{ next_month }}" class="btn btn-sm btn-light">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered calendar-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Sun</th>
+                                <th class="text-center">Mon</th>
+                                <th class="text-center">Tue</th>
+                                <th class="text-center">Wed</th>
+                                <th class="text-center">Thu</th>
+                                <th class="text-center">Fri</th>
+                                <th class="text-center">Sat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for week in calendar %}
+                            <tr>
+                                {% for day in week %}
+                                <td class="text-center align-middle {% if day == 0 %}bg-light{% else %}calendar-day{% endif %}">
+                                    {% if day != 0 %}
+                                    <div class="calendar-date">{{ day }}</div>
+                                    {% with current_date=day|make_date:year|make_date:month %}
+                                    {% if current_date in mood_dict %}
+                                    <div class="calendar-mood">
+                                        <span class="mood-emoji">{{ mood_dict|get_item:current_date|slice:":2" }}</span>
+                                    </div>
+                                    {% endif %}
+                                    {% endwith %}
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Mood Legend:</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for value, label in mood_choices %}
+                        <div class="mood-legend-item">
+                            <span class="mood-emoji">{{ label|slice:":2" }}</span>
+                            <span>{{ label|slice:"3:" }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm animate__animated animate__fadeInUp">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i> Mood Insights</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h3>{{ total_entries }}</h3>
+                            <p class="mb-0">Total Mood Entries</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h3>{{ most_common_mood.0|slice:":2" }}</h3>
+                            <p class="mb-0">Most Common Mood</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h3>{{ streak_days }}</h3>
+                            <p class="mb-0">Current Streak (days)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .calendar-table td {
+        height: 80px;
+        vertical-align: top;
+    }
+    
+    .calendar-date {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .calendar-mood {
+        font-size: 1.5rem;
+    }
+    
+    .mood-legend-item {
+        display: flex;
+        align-items: center;
+        padding: 5px 10px;
+        background-color: rgba(0, 0, 0, 0.05);
+        border-radius: 20px;
+    }
+    
+    .mood-legend-item .mood-emoji {
+        margin-right: 5px;
+    }
+</style>
+{% endblock %}
